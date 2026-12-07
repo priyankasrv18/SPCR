@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scientific Python Course | Registration</title>
+  <meta name="description" content="Register for the Scientific Python course: NumPy, SciPy, Pandas, Matplotlib and more. Secure online payment.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">Scientific<span>Python</span></a>
+      <nav>
+        <a href="#syllabus">Syllabus</a>
+        <a href="#details">Details</a>
+        <a class="btn btn-small" href="#register">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Hands-on course</p>
+          <h1>Scientific Python for research and data work</h1>
+          <p class="lead">Learn NumPy, SciPy, Pandas and Matplotlib by working through real datasets, from first array to a finished analysis.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#register">Register now</a>
+            <a class="btn btn-ghost" href="#syllabus">See syllabus</a>
+          </div>
+        </div>
+        <pre class="code-card" aria-hidden="true"><code>import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(0, 2 * np.pi, 200)
+plt.plot(x, np.sin(x) * np.exp(-x / 4))
+plt.title("Damped oscillation")
+plt.show()</code></pre>
+      </div>
+    </section>
+
+    <section id="syllabus" class="section">
+      <div class="wrap">
+        <h2>What you will learn</h2>
+        <div class="cards">
+          <article class="card"><h3>1. Python foundations</h3><p>Data types, functions, files and clean, readable scripts.</p></article>
+          <article class="card"><h3>2. NumPy</h3><p>Arrays, broadcasting, linear algebra and vectorised thinking.</p></article>
+          <article class="card"><h3>3. Pandas</h3><p>Loading, cleaning, grouping and reshaping real tabular data.</p></article>
+          <article class="card"><h3>4. Matplotlib</h3><p>Publication-quality plots, subplots and custom styling.</p></article>
+          <article class="card"><h3>5. SciPy</h3><p>Optimisation, integration, statistics and signal basics.</p></article>
+          <article class="card"><h3>6. Mini project</h3><p>Analyse a dataset of your choice and present your findings.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="details" class="section alt">
+      <div class="wrap details">
+        <div>
+          <h2>Course details</h2>
+          <ul class="facts" id="facts">
+            <li><strong>Fee</strong><span id="fee">Loading...</span></li>
+            <li><strong>Format</strong><span>Live sessions with practice notebooks</span></li>
+            <li><strong>Prerequisites</strong><span>None. Basic computer skills are enough.</span></li>
+            <li><strong>Certificate</strong><span>Issued on completing the mini project</span></li>
+          </ul>
+        </div>
+        <div class="secure-note">
+          <h3>Safe, secure payment</h3>
+          <p>Payments are handled by Razorpay's hosted checkout. Your card, UPI or net banking details are entered on Razorpay's secure window and <strong>never reach or get stored on this website</strong>. Every payment is verified on our server before your registration is confirmed.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="register" class="section">
+      <div class="wrap narrow">
+        <h2>Register and pay</h2>
+        <form id="reg-form" novalidate>
+          <div class="grid">
+            <label>Full name
+              <input name="name" type="text" autocomplete="name" required minlength="2" maxlength="80">
+            </label>
+            <label>Email
+              <input name="email" type="email" autocomplete="email" required maxlength="120">
+            </label>
+            <label>Phone (10 digits)
+              <input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required pattern="[6-9][0-9]{9}" maxlength="10">
+            </label>
+            <label>College / organisation
+              <input name="organisation" type="text" required maxlength="120">
+            </label>
+            <label>Current status
+              <select name="status" required>
+                <option value="">Select</option>
+                <option>Student</option>
+                <option>Research scholar</option>
+                <option>Faculty</option>
+                <option>Working professional</option>
+              </select>
+            </label>
+            <label>Python experience
+              <select name="level" required>
+                <option value="">Select</option>
+                <option>Beginner</option>
+                <option>Some experience</option>
+                <option>Comfortable</option>
+              </select>
+            </label>
+          </div>
+          <label class="check">
+            <input type="checkbox" name="consent" required>
+            <span>I confirm the details above are correct and agree to be contacted about this course.</span>
+          </label>
+          <p id="form-error" class="error" role="alert" hidden></p>
+          <button id="pay-btn" class="btn btn-wide" type="submit">Pay securely and register</button>
+          <p class="fineprint">Your registration is confirmed only after your payment is verified.</p>
+        </form>
+
+        <div id="success" class="success" hidden>
+          <h3>Registration confirmed</h3>
+          <p>Thank you, <span id="s-name"></span>. Your payment was verified.</p>
+          <p>Payment ID: <code id="s-pay"></code></p>
+          <p>Keep this ID for your records. Course details will be sent to your email.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>Scientific Python Course Registration</p>
+    </div>
+  </footer>
+
+  <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
